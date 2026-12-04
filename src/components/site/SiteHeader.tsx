@@ -99,7 +99,7 @@ export function SiteHeader() {
           href="/book"
           className="hidden rounded-full bg-cta px-5 py-2.5 text-sm font-bold text-cta-foreground shadow-soft transition hover:bg-cta-hover lg:inline-flex"
         >
-          Book Appointment
+          Book Appointment <span aria-hidden className="ld-fest ml-1">🎀</span>
         </Link>
 
         <button

@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import { getPublishedTestimonials } from "@/lib/testimonials.server";
 import { getBranches } from "@/lib/branches.server";
 import { getSharedContent } from "@/lib/content/page-content.server";
+import { SectionDeco } from "@/components/site/SectionDeco";
 
 export async function Testimonials() {
   const [testimonials, branches, shared] = await Promise.all([
@@ -12,7 +13,8 @@ export async function Testimonials() {
   const reviewLinks = branches.filter((b) => b.reviewsHref);
 
   return (
-    <section className="bg-background py-16 md:py-24">
+    <section className="relative isolate overflow-hidden bg-background py-16 md:py-24 ld-sec-mint">
+      <SectionDeco />
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="text-center">
           <h2 className="text-3xl md:text-4xl">{shared.testimonialsTitle}</h2>

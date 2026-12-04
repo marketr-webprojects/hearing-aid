@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { Check } from "lucide-react";
 
 export default function SettingsClient({ initial }: { initial: SiteSettings }) {
@@ -119,6 +120,23 @@ export default function SettingsClient({ initial }: { initial: SiteSettings }) {
               placeholder="https://www.tiktok.com/@…"
             />
           </FieldWrap>
+        </div>
+      </Section>
+
+      <Section title="Appearance">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <Label htmlFor="holidayTheme">Festive Christmas theme</Label>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              Snow, string lights, decorations and holiday colours across the
+              public site. Turn off after the season.
+            </p>
+          </div>
+          <Switch
+            id="holidayTheme"
+            checked={form.holidayTheme}
+            onCheckedChange={(v) => set("holidayTheme", v)}
+          />
         </div>
       </Section>
 

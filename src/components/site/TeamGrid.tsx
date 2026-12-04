@@ -15,6 +15,7 @@ export function TeamGrid({ members }: { members: TeamMember[] }) {
       {members.map((m) => (
         <article key={m.name} className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card">
           <div className="relative aspect-square overflow-hidden bg-primary-soft">
+            <span aria-hidden className="ld-fest absolute left-2 top-2 z-10 text-2xl drop-shadow">🎄</span>
             <span aria-hidden className="absolute inset-0 grid place-items-center text-5xl font-extrabold text-primary/40">
               {initials(m.name)}
             </span>

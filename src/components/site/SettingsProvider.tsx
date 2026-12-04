@@ -35,6 +35,11 @@ export function useBranches(): Branch[] {
   return useContext(SettingsContext).branches;
 }
 
+/** Whether the festive Christmas theme is enabled (admin toggle). */
+export function useHoliday(): boolean {
+  return useContext(SettingsContext).settings.holidayTheme;
+}
+
 /** Primary phone display + tel: href from settings. */
 export function usePhone(): { phone: string; phoneHref: string } {
   const settings = useSettings();

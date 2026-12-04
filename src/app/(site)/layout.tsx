@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { MusicPlayer } from "@/components/site/MusicPlayer";
+import { Holiday } from "@/components/site/Holiday";
 import { SettingsProvider } from "@/components/site/SettingsProvider";
 import { getSettings } from "@/lib/settings.server";
 import { getBranches } from "@/lib/branches.server";
@@ -32,7 +33,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
       />
-      <div className="flex min-h-dvh flex-col">
+      <div className={`flex min-h-dvh flex-col${settings.holidayTheme ? " holiday" : ""}`}>
+        {settings.holidayTheme && <Holiday />}
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

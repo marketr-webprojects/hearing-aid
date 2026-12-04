@@ -15,6 +15,7 @@ import { FAQ } from "@/components/site/FAQ";
 import { HearingQuiz } from "@/components/site/HearingQuiz";
 import { CtaStrip } from "@/components/site/CtaStrip";
 import { Reveal } from "@/components/site/Reveal";
+import { SectionDeco } from "@/components/site/SectionDeco";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("home");
@@ -106,10 +107,11 @@ function Hero({ content, reviewsHref }: { content: HomeContent; reviewsHref?: st
 
 function ServicesOverview({ content }: { content: HomeContent }) {
   return (
-    <section className="bg-background py-16 md:py-24">
+    <section className="relative isolate overflow-hidden bg-background py-16 md:py-24 ld-sec-mint">
+      <SectionDeco />
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary/80">{content.servicesEyebrow}</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary/80 ld-eyebrow-red">{content.servicesEyebrow}</p>
           <h2 className="mt-2 text-3xl md:text-4xl">{content.servicesTitle}</h2>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

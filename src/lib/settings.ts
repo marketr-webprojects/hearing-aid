@@ -15,6 +15,8 @@ export type SiteSettings = {
     tiktokHref: string;
   };
   disclaimer: string;
+  /** Site-wide festive Christmas theme (snow, lights, decorations). */
+  holidayTheme: boolean;
 };
 
 export const SETTINGS_DEFAULTS: SiteSettings = {
@@ -31,6 +33,7 @@ export const SETTINGS_DEFAULTS: SiteSettings = {
   },
   disclaimer:
     "Linaw Dinig Hearing Aid Center audiologists are qualified practitioners. All information on this site is general in nature and not a substitute for professional advice.",
+  holidayTheme: true,
 };
 
 /** "0917 553 2999" → "tel:+639175532999" (Philippine numbers). */

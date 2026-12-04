@@ -11,7 +11,11 @@ export async function TrustBar() {
           const Icon = getIcon(item.icon);
           return (
             <div key={item.label} className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+              <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+                <span
+                  aria-hidden
+                  className="ld-fest absolute -top-1 left-1/2 h-2 w-5 -translate-x-1/2 rounded-full bg-white shadow-sm"
+                />
                 <Icon className="size-5" aria-hidden />
               </span>
               <span className="text-sm font-semibold text-foreground">{item.label}</span>

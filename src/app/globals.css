@@ -70,6 +70,12 @@
   --gradient-warm: linear-gradient(135deg, oklch(0.985 0.008 85), oklch(0.93 0.03 200 / 0.6));
   --gradient-hero: linear-gradient(180deg, oklch(0.985 0.008 85) 0%, oklch(0.93 0.03 200) 100%);
   --gradient-cta: linear-gradient(135deg, oklch(0.38 0.07 200), oklch(0.32 0.06 210));
+
+  /* Holiday accents (used by the festive theme, gated under .holiday) */
+  --holly: #0f5132;
+  --cranberry: #b3122a;
+  --cranberry-deep: #8a0d20;
+  --gold: #cfa94a;
 }
 
 @layer base {
@@ -168,4 +174,122 @@
   .ld-note {
     animation: none;
   }
+}
+
+/* Holiday festive layer (snowfall + garland lights) */
+@keyframes ld-snow-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--op, 0.8);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--drift, 40px)) rotate(360deg);
+    opacity: 0.15;
+  }
+}
+@keyframes ld-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+@keyframes ld-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes ld-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+/* animation on the class (not inline) so reduced-motion can override it */
+.ld-bulb {
+  animation: ld-twinkle 1.8s ease-in-out infinite;
+}
+.ld-glow {
+  animation: ld-glow 2.4s ease-in-out infinite;
+}
+.ld-bob {
+  animation: ld-bob 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-snow {
+    display: none;
+  }
+  .ld-bulb,
+  .ld-glow,
+  .ld-bob {
+    animation: none;
+  }
+}
+
+/* ---- Holiday theme: festive styling only paints when .holiday is on the
+   site root (admin toggle). Base (non-festive) styles live on the elements. --- */
+.holiday {
+  /* own stacking context so the -z-10 lights/gift layer sits above this wash
+     but behind the (now translucent) sections, and glows through them */
+  isolation: isolate;
+  /* soft icy page wash so white snow reads in open areas */
+  background-image: linear-gradient(
+    180deg,
+    oklch(0.96 0.02 235 / 0.35),
+    oklch(0.9 0.04 235 / 0.55)
+  );
+  background-attachment: fixed;
+  /* festive gradients override the brand ones for this subtree */
+  --gradient-hero: linear-gradient(180deg, oklch(0.985 0.008 85) 0%, #eaf6f1 100%);
+  --gradient-cta: linear-gradient(135deg, #b3122a, #8a0d20);
+}
+/* decorations that exist only in the festive theme */
+.ld-fest {
+  display: none;
+}
+.holiday .ld-fest {
+  display: revert;
+}
+/* festive section backgrounds — slightly translucent in holiday mode so the
+   lights + gift boxes layered behind (-z-10) glow faintly through. `section.`
+   scope keeps the festive tints winning over the generic overrides and limits
+   the see-through to full-width sections (not cards). */
+.holiday section.bg-muted {
+  background-color: color-mix(in oklch, var(--muted) 85%, transparent);
+}
+.holiday section.bg-background {
+  background-color: color-mix(in oklch, var(--background) 85%, transparent);
+}
+.holiday section.ld-sec-mint {
+  background-color: rgba(234, 246, 241, 0.85);
+}
+.holiday section.ld-sec-holly {
+  background: linear-gradient(160deg, rgba(15, 81, 50, 0.92), rgba(10, 58, 36, 0.92));
+  color: #fff;
+}
+/* whiten only the section's own heading (h2) — NOT the h3 titles inside the
+   white step cards, which must stay dark */
+.holiday .ld-sec-holly > div h2 {
+  color: #fff;
+}
+/* festive eyebrow accent */
+.holiday .ld-eyebrow-red {
+  color: var(--cranberry);
+}
+.holiday .ld-sec-holly .ld-eyebrow-red {
+  color: #fff;
 }

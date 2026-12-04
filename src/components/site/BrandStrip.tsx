@@ -1,10 +1,12 @@
 import { getSharedContent } from "@/lib/content/page-content.server";
+import { SectionDeco } from "@/components/site/SectionDeco";
 
 export async function BrandStrip() {
   const c = await getSharedContent();
 
   return (
-    <section className="bg-muted py-16 md:py-20">
+    <section className="relative isolate overflow-hidden bg-muted py-16 md:py-20">
+      <SectionDeco />
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="text-center">
           <h2 className="text-3xl md:text-4xl">{c.brandsTitle}</h2>
