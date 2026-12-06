@@ -83,6 +83,13 @@
     border-color: var(--color-border);
   }
 
+  /* Festive decorations (snow, garland bulbs, gifts) are positioned in vw and
+     can poke past the viewport edge. Clip the horizontal axis so the page never
+     scrolls sideways; `clip` (not `hidden`) keeps the sticky header working. */
+  html {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

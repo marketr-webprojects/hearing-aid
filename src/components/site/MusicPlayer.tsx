@@ -48,6 +48,8 @@ export function MusicPlayer() {
     const onPlaying = () => { setLoading(false); syncAudible(); };
     const onPause = () => setAudible(false);
     const onVolumeChange = syncAudible;
+    // A bad/unreachable track must not leave the spinner stuck forever.
+    const onError = () => setLoading(false);
     const onEnded = () => {
       const next = pickRandom(tracksRef.current, currentRef.current);
       currentRef.current = next;
@@ -63,28 +65,35 @@ export function MusicPlayer() {
     audio.addEventListener("pause", onPause);
     audio.addEventListener("volumechange", onVolumeChange);
     audio.addEventListener("ended", onEnded);
+    audio.addEventListener("error", onError);
 
     // Try to play automatically. Browsers block audible autoplay until a user
-    // gesture, so if that's refused we wait for the first interaction and start
-    // then. (No muted-autoplay fallback: it would download the whole track on
-    // page load for nothing.)
+    // gesture, so if that's refused we retry on EVERY interaction and only stop
+    // listening once play() actually resolves — one failed attempt must not give
+    // up for good, which is why music sometimes never started as the user kept
+    // clicking around. (No muted-autoplay fallback: it would download the whole
+    // track on page load for nothing.)
     let removeGesture = () => {};
+    const tryStart = () => {
+      if (localStorage.getItem(STORAGE_KEY) === "1") return removeGesture();
+      audio.muted = false;
+      audio.play().then(removeGesture).catch(() => {});
+    };
     if (!startOff) {
       audio.muted = false;
       audio.play().catch(() => {
-        const start = () => {
-          if (localStorage.getItem(STORAGE_KEY) === "1") return removeGesture();
-          audio.muted = false;
-          if (audio.paused) audio.play().catch(() => {});
-          removeGesture();
-        };
-        window.addEventListener("pointerdown", start, { once: true });
-        window.addEventListener("keydown", start, { once: true });
-        window.addEventListener("touchstart", start, { once: true });
+        // Autoplay was refused — nothing is downloading now, we're just waiting
+        // for a gesture. Drop the "Loading…" state so it doesn't appear stuck.
+        setLoading(false);
+        // Capture phase so a widget that stops propagation (e.g. the hearing
+        // self-check) can't swallow the click before it reaches us.
+        window.addEventListener("pointerdown", tryStart, true);
+        window.addEventListener("keydown", tryStart, true);
+        window.addEventListener("touchstart", tryStart, true);
         removeGesture = () => {
-          window.removeEventListener("pointerdown", start);
-          window.removeEventListener("keydown", start);
-          window.removeEventListener("touchstart", start);
+          window.removeEventListener("pointerdown", tryStart, true);
+          window.removeEventListener("keydown", tryStart, true);
+          window.removeEventListener("touchstart", tryStart, true);
         };
       });
     }
@@ -100,6 +109,7 @@ export function MusicPlayer() {
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("volumechange", onVolumeChange);
       audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("error", onError);
     };
   }, []);
 
