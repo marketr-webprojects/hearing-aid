@@ -38,7 +38,14 @@ function makeFlakes(count = 80): Flake[] {
 // Drooping "U" swags of string lights across the viewport. Bulbs are placed by
 // measuring each rendered path, so this builds the SVG imperatively on the client.
 const WIRE = "rgba(18,58,42,.35)";
-const GLOW_COLORS = ["#ff4d4d", "#ffd84d", "#4dd2ff", "#6bff8f", "#ff7ad1", "#ffa64d"];
+const GLOW_COLORS = [
+  "#ff4d4d",
+  "#ffd84d",
+  "#4dd2ff",
+  "#6bff8f",
+  "#ff7ad1",
+  "#ffa64d",
+];
 
 // Gift boxes scattered behind the translucent sections. Static vw/vh positions
 // (no random) so SSR and client markup match; fixed, so they sit still like the
@@ -158,7 +165,10 @@ export function Holiday() {
       />
 
       {/* gift boxes — same behind layer, scattered so the content area isn't bare */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      >
         {GIFTS.map((g, i) => (
           <span
             key={i}
@@ -208,8 +218,8 @@ export function Holiday() {
         className="relative z-40 px-4 py-2 text-center text-sm font-medium text-white"
         style={{ background: "linear-gradient(90deg, #b3122a, #8a0d20)" }}
       >
-        🎄 <b className="font-bold">Season&rsquo;s Greetings from {name}</b> — wishing
-        you a Christmas of clear hearing 🎁
+        🎄 <b className="font-bold">Season&rsquo;s Greetings from {name}</b> —
+        wishing you a Christmas of clear hearing 🎁
       </div>
 
       {/* garland scallop */}
@@ -217,7 +227,8 @@ export function Holiday() {
         aria-hidden
         className="relative z-40 h-3.5"
         style={{
-          background: "radial-gradient(circle at 10px 0, #0f5132 7px, transparent 8px)",
+          background:
+            "radial-gradient(circle at 10px 0, #0f5132 7px, transparent 8px)",
           backgroundSize: "40px 16px",
           backgroundRepeat: "repeat-x",
           filter: "drop-shadow(0 2px 2px rgba(0,0,0,.08))",
