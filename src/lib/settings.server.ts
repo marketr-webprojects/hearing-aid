@@ -20,6 +20,7 @@ export async function getSettings(): Promise<SiteSettings> {
       ...SETTINGS_DEFAULTS,
       ...stored,
       social: { ...SETTINGS_DEFAULTS.social, ...(stored.social ?? {}) },
+      music: { ...SETTINGS_DEFAULTS.music, ...(stored.music ?? {}) },
     };
   } catch {
     return SETTINGS_DEFAULTS;

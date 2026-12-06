@@ -17,7 +17,21 @@ export type SiteSettings = {
   disclaimer: string;
   /** Site-wide festive Christmas theme (snow, lights, decorations). */
   holidayTheme: boolean;
+  music: { tracks: string[] };
 };
+
+/** Background songs bundled in /public that admin can pick from. */
+export const MUSIC_LIBRARY: { file: string; label: string }[] = [
+  { file: "/LinawDinigTheme(upbeat).mp3", label: "Linaw Dinig Theme (upbeat)" },
+  { file: "/LinawDinig5thAnniversary.mp3", label: "5th Anniversary" },
+  { file: "/LinawDinigChristmasJingle(piano).mp3", label: "Christmas Jingle (piano)" },
+];
+
+// Default rotation excludes the seasonal jingle — admin ticks it on when wanted.
+const DEFAULT_TRACKS = [
+  "/LinawDinigTheme(upbeat).mp3",
+  "/LinawDinig5thAnniversary.mp3",
+];
 
 export const SETTINGS_DEFAULTS: SiteSettings = {
   name: COMPANY.name,
@@ -34,6 +48,7 @@ export const SETTINGS_DEFAULTS: SiteSettings = {
   disclaimer:
     "Linaw Dinig Hearing Aid Center audiologists are qualified practitioners. All information on this site is general in nature and not a substitute for professional advice.",
   holidayTheme: true,
+  music: { tracks: DEFAULT_TRACKS },
 };
 
 /** "0917 553 2999" → "tel:+639175532999" (Philippine numbers). */

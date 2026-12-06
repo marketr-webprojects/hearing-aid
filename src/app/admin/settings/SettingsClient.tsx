@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { updateSettings } from "./actions";
-import type { SiteSettings } from "@/lib/settings";
+import { MUSIC_LIBRARY, type SiteSettings } from "@/lib/settings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,6 +24,16 @@ export default function SettingsClient({ initial }: { initial: SiteSettings }) {
   }
   function setSocial(key: keyof SiteSettings["social"], value: string) {
     setForm((prev) => ({ ...prev, social: { ...prev.social, [key]: value } }));
+    setSaved(false);
+  }
+  function toggleTrack(file: string) {
+    setForm((prev) => {
+      const has = prev.music.tracks.includes(file);
+      const tracks = has
+        ? prev.music.tracks.filter((f) => f !== file)
+        : [...prev.music.tracks, file];
+      return { ...prev, music: { ...prev.music, tracks } };
+    });
     setSaved(false);
   }
 
@@ -137,6 +147,29 @@ export default function SettingsClient({ initial }: { initial: SiteSettings }) {
             checked={form.holidayTheme}
             onCheckedChange={(v) => set("holidayTheme", v)}
           />
+        </div>
+      </Section>
+
+      <Section title="Music">
+        <p className="mb-3 text-sm text-muted-foreground">
+          Choose which songs play in the background (they rotate at random).
+          Uncheck all to turn music off.
+        </p>
+        <div className="space-y-2">
+          {MUSIC_LIBRARY.map((t) => (
+            <label
+              key={t.file}
+              className="flex cursor-pointer items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-sm transition hover:bg-muted"
+            >
+              <input
+                type="checkbox"
+                checked={form.music.tracks.includes(t.file)}
+                onChange={() => toggleTrack(t.file)}
+                className="h-4 w-4 accent-cta"
+              />
+              <span className="font-medium">{t.label}</span>
+            </label>
+          ))}
         </div>
       </Section>
 

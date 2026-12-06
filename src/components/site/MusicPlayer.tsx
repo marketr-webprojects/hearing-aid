@@ -2,16 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Music, VolumeX, Loader2 } from "lucide-react";
+import { useSettings } from "@/components/site/SettingsProvider";
 
-const TRACKS = ["/LinawDinigTheme(upbeat).mp3", "/LinawDinig5thAnniversary.mp3"];
 const STORAGE_KEY = "ld_music_muted";
 
-function pickRandom(exclude?: string) {
-  const pool = exclude ? TRACKS.filter((t) => t !== exclude) : TRACKS;
-  return pool[Math.floor(Math.random() * pool.length)] ?? TRACKS[0];
+function pickRandom(tracks: string[], exclude?: string) {
+  const pool = exclude ? tracks.filter((t) => t !== exclude) : tracks;
+  return pool[Math.floor(Math.random() * pool.length)] ?? tracks[0] ?? "";
 }
 
 export function MusicPlayer() {
+  // Admin picks the rotation in Settings → Music; empty means music is off.
+  const tracks = useSettings().music.tracks;
+  const tracksRef = useRef(tracks);
+  tracksRef.current = tracks;
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const currentRef = useRef<string>("");
   const [userOff, setUserOff] = useState(false);
@@ -21,6 +26,7 @@ export function MusicPlayer() {
   const [hintOpen, setHintOpen] = useState(true);
 
   useEffect(() => {
+    if (tracksRef.current.length === 0) return;
     const audio = new Audio();
     audioRef.current = audio;
     audio.volume = 0.35;
@@ -28,7 +34,7 @@ export function MusicPlayer() {
     // downloaded until playback actually starts.
     audio.preload = "none";
 
-    const first = pickRandom();
+    const first = pickRandom(tracksRef.current);
     currentRef.current = first;
     audio.src = first;
 
@@ -43,7 +49,7 @@ export function MusicPlayer() {
     const onPause = () => setAudible(false);
     const onVolumeChange = syncAudible;
     const onEnded = () => {
-      const next = pickRandom(currentRef.current);
+      const next = pickRandom(tracksRef.current, currentRef.current);
       currentRef.current = next;
       audio.src = next;
       audio.play().catch(() => {});
@@ -130,6 +136,8 @@ export function MusicPlayer() {
         ? "Music on — tap to mute"
         : "Tap to play music";
   const label = audible ? "Mute background music" : "Play background music";
+
+  if (tracks.length === 0) return null;
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2">
