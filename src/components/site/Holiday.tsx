@@ -135,7 +135,9 @@ export function Holiday() {
   useEffect(() => {
     setFlakes(makeFlakes());
     const rebuild = () => {
-      setBulbs(Math.ceil(window.innerWidth / 40));
+      // floor+1 keeps the last bulb (left = i*40+14, 10px wide) inside the
+      // viewport — ceil pushed it past the right edge and scrolled the page.
+      setBulbs(Math.floor((window.innerWidth - 24) / 40) + 1);
       if (svgRef.current) buildLights(svgRef.current);
     };
     rebuild();

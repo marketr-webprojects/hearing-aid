@@ -52,8 +52,13 @@ export function MusicPlayer() {
     const onError = () => setLoading(false);
     const onEnded = () => {
       const next = pickRandom(tracksRef.current, currentRef.current);
-      currentRef.current = next;
-      audio.src = next;
+      if (next === currentRef.current) {
+        // Single track: reassigning the same src may not reload, so rewind.
+        audio.currentTime = 0;
+      } else {
+        currentRef.current = next;
+        audio.src = next;
+      }
       audio.play().catch(() => {});
     };
 
